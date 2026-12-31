@@ -236,7 +236,7 @@ let was='';
 addEventListener('hashchange',()=>{const k=location.hash.split('/').slice(0,2).join('/');if(S.q&&location.hash.length>1){S.q='';$('#q').value=''}route();if(k!==was)scrollTo(0,k.length>1?0:pos);was=k});
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1500)}
 async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('Скопійовано: '+t)}
-const go=h=>{location.hash===h?route():location.hash=h};
+const go=h=>{const c=location.hash||'#';c===h?(route(),scrollTo(0,pos)):location.hash=h};
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-copy],a');if(!b)return;const d=b.dataset;
   if(b.matches('a[href^="#"]')){if(location.hash.length<2)pos=scrollY;if(S.q&&b.getAttribute('href')===location.hash){e.preventDefault();S.q='';$('#q').value='';route()}return}
   if(d.copy)copy(d.copy);
